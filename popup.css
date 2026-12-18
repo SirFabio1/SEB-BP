@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+  font: 13px system-ui, sans-serif;
+  color: #242b30;
+  background: #f4f6f7;
+  accent-color: #137568;
+}
+* { box-sizing: border-box; }
+html, body { width: 520px; max-width: 100vw; margin: 0; }
+body { max-height: 600px; overflow-y: auto; scrollbar-gutter: stable; }
+main { padding: 0 20px 20px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand img { width: 32px; height: 32px; }
+.headActions { display: flex; align-items: center; gap: 10px; }
+h1 { font-size: 18px; line-height: 1.2; margin: 0 0 2px; }
+h2 { font-size: 15px; margin: 0; overflow-wrap: anywhere; }
+p { margin: 0; }
+.brandName { font-size: 13px; color: #687276; }
+.releaseLabel { margin-left: 4px; font-size: 11px; color: #768480; }
+.eyebrow { font-size: 10px; font-weight: 650; color: #687276; margin-bottom: 5px; }
+
+.pill { flex-shrink: 0; border-radius: 4px; padding: 5px 8px; font-size: 11px; font-weight: 650; }
+.pill.idle { background: #edf1f3; color: #526168; }
+.pill.ready { background: #e1f3ec; color: #126249; }
+.pill.warn { background: #fff2ce; color: #806018; }
+.pill.error { background: #fde9e8; color: #a13e38; }
+
+.viewTabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid #dce3e4; border-radius: 8px; background: #e8edef; }
+.viewTab { border: 0; border-radius: 5px; padding: 6px; font: 13px system-ui; color: #657174; background: transparent; cursor: pointer; }
+.viewTab:hover { color: #137568; background: #f2f8f6; }
+.viewTab.active { color: #137568; background: #fff; box-shadow: 0 1px 4px #203e3214; }
+
+.featureView { margin: 10px -20px -20px; padding: 0 20px 20px; background: #fff; border-top: 1px solid #e2e7e9; }
+.welcome { padding-top: 14px; }
+.welcome h2 { font-size: 18px; margin-bottom: 4px; }
+.welcome p { color: #526168; line-height: 1.4; }
+.welcome .actions { margin-top: 10px; flex-wrap: wrap; }
+code { font: 11px ui-monospace, monospace; background: #eef3f4; padding: 1px 4px; border-radius: 3px; }
+
+.card { padding: 12px 0; border-bottom: 1px solid #e6ebec; }
+#summary { margin-top: 12px; padding: 9px 12px; border: 1px solid #dce7e3; border-left: 4px solid #137568; border-radius: 6px; background: #f0f7f4; }
+#summary.warn { border-color: #e8dcb6; border-left-color: #d7bc63; background: #fbf8ee; }
+#summary.error { border-color: #edcecb; border-left-color: #a13e38; background: #fde9e8; }
+
+.settingsDetails { margin: 0; border-top: 1px solid #e6ebec; }
+.settingsDetails > summary { padding: 11px 0; cursor: pointer; font-size: 13px; font-weight: 600; color: #526168; }
+.settingsDetails[open] { padding-bottom: 8px; }
+.settingsCard { display: block; }
+
+.settingRow { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; margin: 0; border-bottom: 1px solid #edf0f0; }
+.settingRow:last-child { border-bottom: 0; }
+.settingRow > span:first-child { display: grid; gap: 3px; min-width: 0; }
+.settingRow strong { font-size: 13px; font-weight: 600; }
+.settingRow small { color: #687276; font-size: 12px; font-weight: 400; line-height: 1.5; max-width: 340px; }
+.settingRow.column { flex-direction: column; align-items: stretch; gap: 6px; }
+.bekRow { flex-direction: column; align-items: stretch; gap: 6px; border-bottom: 0; }
+.settingRow select { width: 180px; flex-shrink: 0; }
+.bekRow select { width: 100%; }
+.settingRow code { font: 11px ui-monospace, monospace; background: #eef3f4; padding: 1px 4px; border-radius: 3px; }
+
+input:not([type=checkbox]):not([type=file]), select, textarea {
+  min-width: 0; padding: 6px 8px; border: 1px solid #cdd7d9; border-radius: 4px;
+  background: #fff; color: #242b30; font: inherit;
+}
+textarea { width: 100%; font: 11px/1.5 ui-monospace, monospace; resize: vertical; margin-top: 6px; }
+input[type=checkbox] { width: 17px; height: 17px; }
+
+button, .fileButton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 32px;
+  padding: 6px 11px; border: 1px solid transparent; border-radius: 6px;
+  background: #137568; color: #fff; font: 600 13px system-ui; cursor: pointer;
+}
+button:hover, .fileButton:hover { background: #0b6055; }
+.secondary { background: #fff; border-color: #d4dcde; color: #404e53; }
+.secondary:hover { background: #f0f4f4; }
+.smallButton { min-height: 28px; padding: 4px 8px; font-size: 12px; }
+.actions { display: flex; gap: 6px; }
+.endActions { margin-top: 10px; flex-wrap: wrap; }
+.fileButton { margin: 0; position: relative; }
+.fileButton input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid #137568; outline-offset: 2px; }
+
+.hint { color: #687276; font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
+.err { color: #a13e38; font-size: 12px; min-height: 16px; margin-top: 6px; }
+.bekUpdates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+.bekUpdates .hint { margin: 0; flex: 1; min-width: 150px; }
+.keyValue { font: 10px/1.5 ui-monospace, monospace; color: #126249; word-break: break-all; }
+.passwordRow { display: flex; gap: 6px; margin-top: 8px; }
+.passwordRow input { flex: 1; }
+
+.scaleControl { display: grid; justify-items: end; flex-shrink: 0; }
+.scaleInput { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #526168; }
+.scaleInput input { width: 70px; text-align: right; }
+
+.sectionTitle { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.logList { list-style: none; margin: 10px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
+.logList li { font: 11px/1.6 ui-monospace, monospace; color: #36474a; padding: 3px 0; border-bottom: 1px solid #f0f3f3; overflow-wrap: anywhere; }
+.logList li.empty { color: #687276; font-family: system-ui; }
+
+.compactToggle { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: #526168; }
+.settingRow > input[type=checkbox], .compactToggle input[type=checkbox] {
+  appearance: none; width: 32px; height: 18px; border: 1px solid #bfc9cd; border-radius: 11px;
+  background: #dbe2e5; position: relative; margin: 0; flex-shrink: 0;
+}
+.settingRow > input[type=checkbox]::before, .compactToggle input[type=checkbox]::before {
+  content: ""; position: absolute; width: 12px; height: 12px; top: 2px; left: 2px;
+  background: #fff; border-radius: 50%; box-shadow: 0 1px 3px #0002; transition: transform 120ms;
+}
+.settingRow > input[type=checkbox]:checked, .compactToggle input[type=checkbox]:checked { background: #137568; border-color: #137568; }
+.settingRow > input[type=checkbox]:checked::before, .compactToggle input[type=checkbox]:checked::before { transform: translateX(14px); }
+
+[hidden] { display: none !important; }
+.supportLinks { display: flex; justify-content: center; gap: 7px; padding: 6px 12px; color: #606e73; font-size: 12px; }
+.supportLinks a { color: #176b61; text-underline-offset: 3px; }

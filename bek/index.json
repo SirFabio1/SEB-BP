@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "defaultVersion": "3.10.3.960",
+  "builtAt": "2026-12-18T20:55:50.372Z",
+  "profiles": [
+    {
+      "buildVersion": "3.10.3.960",
+      "platform": "windows-x64",
+      "algorithm": "seb-windows-native-v1",
+      "label": "SEB 3.10.3.960 · Windows",
+      "prefixSha256": "1a6465c739cdf407885be7b8e6e4893e3e75b7319b80b9e753539b91857b9e95",
+      "integritySalt": "c608d4d8558e78a06317034e1a98693011496bea",
+      "file": "3.10.3.960.bin",
+      "bytes": 43596
+    }
+  ]
+}

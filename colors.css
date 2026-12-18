@@ -1,0 +1,12 @@
+:root {
+  --background: #f0f0f0;
+  --border: #d8d8d8;
+  --primary-text: #1a1a1a;
+  --secondary-text: #3c3c3c;
+  --icon: #222222;
+  --accent: #3399ff;
+  --accent-soft: #dceaf7;
+  --accent-strong: #99c2e8;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}

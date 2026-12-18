@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>SEB Handshake</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1>SEB</h1>
+        <p class="brandName">Handshake <span class="releaseLabel">1.3</span></p>
+      </div>
+    </div>
+    <div class="headActions">
+      <span id="statusPill" class="pill idle">bereit</span>
+      <label class="compactToggle" for="on"><span>aktiv</span><input id="on" type="checkbox"></label>
+    </div>
+  </header>
+
+  <nav class="viewTabs" role="tablist">
+    <button id="examTab" class="viewTab active" type="button" role="tab" data-view="exam" aria-selected="true">Pruefung</button>
+    <button id="diagTab" class="viewTab" type="button" role="tab" data-view="diag" aria-selected="false" tabindex="-1">Diagnose</button>
+  </nav>
+
+  <div id="examView" class="featureView" role="tabpanel">
+    <section class="welcome">
+      <p class="eyebrow">EINRICHTEN</p>
+      <h2>Config uebernehmen</h2>
+      <p>Config vom Quiz laden oder eine <code>.seb</code>-Datei oeffnen. Der ConfigKey wird lokal berechnet.</p>
+      <div class="actions">
+        <button id="pullButton" type="button">Vom Quiz laden</button>
+        <label class="fileButton">Datei waehlen<input id="file" type="file" accept=".seb,.xml,text/xml"></label>
+      </div>
+    </section>
+
+    <section id="summary" class="card">
+      <p id="message" role="status" aria-live="polite">Noch keine Config geladen.</p>
+    </section>
+
+    <details class="settingsDetails" open>
+      <summary>Verbindung</summary>
+      <section class="settingsCard">
+        <label class="settingRow" for="host">
+          <span><strong>Ziel-Host</strong><small>Nur Hostname, ohne Schema und Pfad.</small></span>
+          <input id="host" type="text" placeholder="moodle.example.org" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="settingRow" for="cmid">
+          <span><strong>Quiz-ID (cmid)</strong><small>Aus der Quiz-URL.</small></span>
+          <input id="cmid" type="text" inputmode="numeric" placeholder="1234" autocomplete="off">
+        </label>
+        <label class="settingRow" for="mode">
+          <span><strong>URL-Normalisierung</strong><small>full entspricht Moodle, noquery nur als Ausweg.</small></span>
+          <select id="mode">
+            <option value="full">full</option>
+            <option value="noquery">noquery</option>
+          </select>
+        </label>
+      </section>
+    </details>
+
+    <details class="settingsDetails" open>
+      <summary>Browser Exam Key</summary>
+      <section class="settingsCard">
+        <label class="settingRow bekRow" for="bekMode">
+          <span><strong>BEK-Modus</strong><small>Wird nur in den Modi Upload-Config und Client-Config geprueft.</small></span>
+          <select id="bekMode">
+            <option value="auto">automatisch berechnen</option>
+            <option value="manual">eigenen Key verwenden</option>
+            <option value="off">nicht senden</option>
+          </select>
+        </label>
+        <label class="settingRow bekRow" for="bekVersion" id="versionRow" hidden>
+          <span><strong>SEB-Build</strong><small>Muss zu dem Build passen, aus dem der erlaubte Key stammt.</small></span>
+          <select id="bekVersion"></select>
+        </label>
+        <label class="settingRow bekRow" for="bek" id="bekRow" hidden>
+          <span><strong>Eigener BEK</strong><small>64 Hex-Zeichen.</small></span>
+          <input id="bek" type="text" maxlength="64" placeholder="64 hex" autocomplete="off" spellcheck="false">
+        </label>
+        <p id="bekStatus" class="hint" role="status" aria-live="polite"></p>
+        <div class="bekUpdates">
+          <button id="refreshVersions" type="button" class="secondary">Katalog aktualisieren</button>
+          <small id="versionInfo" class="hint"></small>
+        </div>
+      </section>
+    </details>
+
+    <details class="settingsDetails">
+      <summary>User-Agent</summary>
+      <section class="settingsCard">
+        <label class="settingRow column" for="ua">
+          <span><strong>Basis-User-Agent</strong><small><code>SEB/&lt;build&gt;</code> wird automatisch ergaenzt.</small></span>
+          <input id="ua" type="text" spellcheck="false">
+        </label>
+        <p class="hint">Voreinstellung passt zu gaengigen Firefox-Versionen.</p>
+      </section>
+    </details>
+
+    <details class="settingsDetails" open>
+      <summary>Waehrend der Pruefung</summary>
+      <section class="settingsCard">
+        <label class="settingRow" for="barMode">
+          <span><strong>Taskbar</strong><small>automatisch folgt <code>showTaskBar</code> aus der Config.</small></span>
+          <select id="barMode">
+            <option value="auto">automatisch</option>
+            <option value="show">immer zeigen</option>
+            <option value="hide">immer ausblenden</option>
+          </select>
+        </label>
+        <label class="settingRow" for="barScale">
+          <span><strong>Groesse</strong><small>50 bis 300 Prozent.</small></span>
+          <span class="scaleControl"><span class="scaleInput">
+            <input id="barScale" type="number" min="50" max="300" step="5" value="100" inputmode="numeric">
+            <span aria-hidden="true">%</span>
+          </span></span>
+        </label>
+        <label class="settingRow" for="showReloadButton">
+          <span><strong>Neu laden</strong><small>Schaltflaeche in der Taskbar.</small></span>
+          <input id="showReloadButton" type="checkbox" checked>
+        </label>
+        <label class="settingRow" for="showTime">
+          <span><strong>Uhrzeit</strong><small>Uhr und Datum rechts in der Taskbar.</small></span>
+          <input id="showTime" type="checkbox" checked>
+        </label>
+        <p id="barStatus" class="hint" role="status" aria-live="polite"></p>
+      </section>
+    </details>
+
+    <details class="settingsDetails">
+      <summary>Config und ConfigKey</summary>
+      <section class="settingsCard">
+        <p class="eyebrow">CONFIGKEY</p>
+        <p id="key" class="keyValue">-</p>
+        <textarea id="xml" rows="6" placeholder="plist-XML" spellcheck="false"></textarea>
+        <div id="pwrow" class="passwordRow" hidden>
+          <input id="pw" type="password" placeholder="Passwort der Datei" autocomplete="off">
+          <button id="dec" type="button" class="secondary">entschluesseln</button>
+        </div>
+        <p id="err" class="err" role="alert"></p>
+        <div class="actions endActions">
+          <button id="save" type="button">Speichern und neu laden</button>
+          <button id="reset" type="button" class="secondary">Zuruecksetzen</button>
+        </div>
+      </section>
+    </details>
+  </div>
+
+  <div id="diagView" class="featureView" role="tabpanel" hidden>
+    <section class="card">
+      <div class="sectionTitle">
+        <div><p class="eyebrow">PROTOKOLL</p><h2>Letzte Ereignisse</h2></div>
+        <button id="clearLog" type="button" class="secondary smallButton">leeren</button>
+      </div>
+      <ol id="log" class="logList"></ol>
+      <label class="settingRow" for="debug"><span><strong>Ausfuehrliches Protokoll</strong><small>Schreibt Pull-, Key- und BEK-Schritte mit.</small></span><input id="debug" type="checkbox"></label>
+    </section>
+  </div>
+</main>
+
+<footer class="supportLinks">
+  <a href="https://github.com/SirFabio1/SEB-BP" target="_blank" rel="noopener noreferrer">eigenes Repo</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://github.com/63kitsune/OEB" target="_blank" rel="noopener noreferrer">BEK-Profile: OEB</a>
+</footer>
+
+<script src="sha256.js"></script>
+<script src="plist.js"></script>
+<script src="decrypt.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
